@@ -1,0 +1,13 @@
+Call Type: 'CS Commercial/Upsell Call'
+  * Account Status is Customer
+  * Primary User Role is AM
+  * Primary User Profile is one of the following : Customer Success or Customer Success Manager
+
+  Objectives
+  1. Explore opportunities to expand the contract with additional products or services.
+  2. Discuss upselling potential or introducing premium features to enhance value.
+  3. Address pricing, licensing, or contract negotiations for expansion.
+  4. Present tailored solutions or additional services aligned with the customer’s evolving needs.
+  5. Focus on understanding the customer’s future business goals and aligning product offerings accordingly.
+  6. Financial or Contract Discussions
+

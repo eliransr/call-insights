@@ -1,0 +1,36 @@
+{
+  "agent_name": "HR Objectives Company Goals",
+  "execution_type": "parallel",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/hr-objectives-company-goals/instructions.txt",
+  "mandatory": false,
+  "active": true,
+  "display_action_description": "Extract and analyze HR-related objectives and company goals from call transcripts.",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.3,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [],
+  "result_handler": [
+    {
+      "action": "hr_objectives_company_goals_insert"
+    }
+  ],
+  "agent_filter": {
+    "andAll": [
+      {
+        "in": {
+          "key": "call_type",
+          "value": [
+            "BKO Call"
+          ]
+        }
+      }
+    ]
+  },
+  "cache_mode": {
+    "active": true,
+    "hit_action": "continue"
+  }
+}

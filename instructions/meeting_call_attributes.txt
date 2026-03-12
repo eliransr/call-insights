@@ -1,0 +1,39 @@
+<transcript>
+ {transcript}
+</transcript>
+CACHE_SEPARATOR
+
+# Custom Attributes
+
+## Task :
+Extract a custom attribute based on the list below.
+These attributes need to be set as key=attribute name, and value=the actual value of the attribute based on the transcript.
+
+
+- *number_of_ees* - Extract information on the total number of employees as mentioned by the Prospect/Customer on the call.
+  Analyze carefully the transcript and replay only if the prospect mentioned the TOTAL company employees.
+ If there is no answer based on the call, make the value null. Use only the information on the call and don't guess or predicate. always provide an integer (i.e 100) and not a decimal (i.e 100.5).
+Use only Numbers without signs like '+' or words alongside the number. In case the value for the active employees is a range of numbers (i.e 100 - 200) calculate the average of the lower and upper values.
+
+## INSTRUCTIONS:
+Every pair missing the attribute value or attribute value equal to zero (0) or 'null' needs to be omitted.
+for example
+Example 1:
+ "call_attributes": "number_of_ees=;"
+ Output:
+  "call_attributes": ""
+  Example 2:
+   "call_attributes": "number_of_ees=100;number_of_sites=;"
+   Output:
+  "call_attributes": "number_of_ees=100;"
+
+Every attribute must have ";" sign with the value , even if only 1 attribute exists.
+
+## OUTPUT FORMAT:
+Reply your response as a JSON with the following format:
+{{"response": "number_of_ees=100;"}}
+In case no attribute exists replay with the following structure:
+{{"response": ""}}
+
+- Provide only the JSON structure in your response  and never add any prefix content such as "Here's the JSON response based on the call transcript analysis".
+- Ensure the final output is a valid JSON by parsing and correcting any structural issues before submission. Use '/n/ for brake lines.

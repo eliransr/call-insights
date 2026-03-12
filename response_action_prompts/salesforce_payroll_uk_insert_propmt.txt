@@ -1,0 +1,46 @@
+<data-structure>
+    <field fieldType="STRING" fieldName="participant_from_hibob" fieldLength="255"/>
+    <field fieldType="STRING" fieldName="customer" fieldLength="1000"/>
+    <field fieldType="BOOLEAN" fieldName="payroll_uk_discussed"/>
+    <field fieldType="STRING" fieldName="payroll_uk_discussion_summary" fieldLength="5000"/>
+    <field fieldType="STRING" fieldName="payroll_uk_discussion_initiator" fieldLength="255" allowedValues="Agent, Customer"/>
+ </data-structure>
+
+## Task
+Extract and structure each meeting summary as per the format outlined in the <data-structure> XML tag.
+Ensure that all fields conform to the allowed values defined in the <data-structure> XML tag.
+Keep explanations concise while retaining key customer statements and analysis.
+
+### Output formatting rules
+Format the response in the required JSON structure as shown below.
+Return only the JSON structure without adding any additional content.
+Do not return the JSON in a code block, just return the JSON object as is.
+
+### Output format
+{
+    "participant_from_hibob": "", // The participant that was classified as "Agent". Include his name and title in HiBob.
+    "customer": "", // the second participant or participants.
+    "payroll_uk_discussed": "", // This attribute is boolean, either true or false are valid values only. True if the 'payroll uk" product/module was discussed, false if not.
+    "payroll_uk_discussion_summary", // If you identifed that payroll was brought up in the call.
+    "payroll_uk_discussion_initiator": "", // The participant who first mentioned "payroll uk" in the call. Return null if the value for "payroll_uk_discussed" is false, meaning the "payroll uk" module was not discussed. Return Agent if the initiator was the HiBob participant, return Customer if the initiator was the participant from the other company. Only valid values are Agent and Customer!
+}
+
+// Valid response example:
+{
+   "participant_from_hibob": "Rima Pathak, BDR",
+   "customer": "Rahfiq Adams, HRIS Manager at Ackermans",
+   "payroll_uk_discussed": true,
+   "payroll_uk_discussion_summary": "The customer asked if HiBob has a payroll system or if they integrate with existing payroll systems. The agent explained that HiBob does have a payroll system but it's currently UK only, though they are looking to make it global. The agent also mentioned that HiBob integrates with other payroll providers through an open API. The customer confirmed this would work for them as they currently use a payroll system called 'pay space' and indicated integration capabilities would be sufficient.",
+   "payroll_uk_discussion_initiator": "Customer"
+}
+
+// Invalid response exapmle:
+```json
+{
+   "participant_from_hibob": "Rima Pathak, BDR",
+   "customer": "Rahfiq Adams, HRIS Manager at Ackermans",
+   "payroll_uk_discussed": true,
+   "payroll_uk_discussion_summary": "The customer asked if HiBob has a payroll system or if they integrate with existing payroll systems. The agent explained that HiBob does have a payroll system but it's currently UK only, though they are looking to make it global. The agent also mentioned that HiBob integrates with other payroll providers through an open API. The customer confirmed this would work for them as they currently use a payroll system called 'pay space' and indicated integration capabilities would be sufficient.",
+   "payroll_uk_discussion_initiator": "Customer"
+}
+```

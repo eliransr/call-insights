@@ -1,0 +1,70 @@
+<data-structure>
+    <field filedType="STRING" fieldName="description" fieldLength="5000"/>
+    <field filedType="STRING" fieldName="module" fieldLength="255"/>
+    <field filedType="STRING" fieldName="risk_level" fieldLength="50" allowedValues="Low, Medium, High, Very High"/>
+    <field filedType="STRING" fieldName="risk_type" fieldLength="50" allowedValues="Churn, Downsell"/>
+    <field filedType="STRING" fieldName="risk_timing" fieldLength="50" allowedValues="Mid-Contract, Renewal"/>
+    <field filedType="STRING" fieldName="risk_indicator" fieldLength="255"/>
+</data-structure>
+
+<instructions>
+    Extract and structure each risk as per the format outlined in the &lt;data&gt; XML tag.
+    Ensure that all fields conform to the allowed values defined in the &lt;data-structure&gt; XML tag.
+    Keep explanations concise while retaining key customer statements and analysis.
+    Format the response in the required JSON structure as shown below.
+   Replay only the JSON Strucure without adding any additional content.
+</instructions>
+
+Response example:
+Format the output in the following JSON structure:
+
+        [
+            {
+                "description": "The customer explains that the time off calculation doesn't work properly for their business needs: 'the calculation of holiday wasn't working out the same as ours...we had to manually input quite a lot of the information.' Despite working with HiBob support, they still need to manually book bank holidays for all employees, which is time-consuming and creates issues when 'lots of people decided that they were gonna cancel them.'",
+                "module": "Time and Attendance (Tracking/Scheduling)",
+                "risk_level": "High",
+                "risk_type": "Downsell",
+                "risk_timing": "Renewal",
+                "risk_indicator": "Product Gaps"
+            },
+            {
+                "description": "The customer stated: 'We don't use performance to its full potential. We use it for what we need it to do the automation of maybe tasks and goals and things like that. We haven't really been able to use that or impact that so far.' They also mentioned goals are 'very much paper format' and are not utilizing the Talent section effectively.",
+                "module": "Performance/Talent Management",
+                "risk_level": "Medium",
+                "risk_type": "Downsell",
+                "risk_timing": "Renewal",
+                "risk_indicator": "Adoption Problems"
+            },
+            {
+                "description": "The customer mentioned wanting to schedule shout outs (similar to social media scheduling tools), stating: 'engagement teams, and like our early years teams can actually plan their shout outs and automate those in line with times of the year... a bit like our social media platforms. We can then plan ahead. So it automates so that's something I would still like to explore.'",
+                "module": "Surveys",
+                "risk_level": "Medium",
+                "risk_type": "Downsell",
+                "risk_timing": "Renewal",
+                "risk_indicator": "Product Gaps"
+            },
+            {
+                "description": "The customer explained a workflow issue with performance reviews: 'if we were had our probationary meetings open and we were writing reviews, it would be really helpful for that to feed from that page into their goals rather than having to shut that down, open goals and then put them into there.' This manual process doesn't work with their time constraints.",
+                "module": "Performance/Talent Management",
+                "risk_level": "Medium",
+                "risk_type": "Downsell",
+                "risk_timing": "Renewal",
+                "risk_indicator": "Product Gaps"
+            },
+            {
+                "description": "The customer stated: 'we've made Bob work for us because I think we're quite small in the environment of where bigger companies use it...we have a lot of statutory guidance and things like that we have to adhere to being in the childcare sector. So actually some of the things that are quite generalistic and work really well for a bigger company, haven't quite worked as well for us.'",
+                "module": "Customized Needs",
+                "risk_level": "Medium",
+                "risk_type": "Downsell",
+                "risk_timing": "Renewal",
+                "risk_indicator": "Product Gaps"
+            },
+            {
+                "description": "The customer mentioned limitations with one-to-one functionality: 'the problem I had with one to one last time is you could only have a one to one with a direct line. Whereas like myself being head of people, I could have a conversation with anybody at any level and I wasn't able to either create or add the talking points or anything in for that meeting.'",
+                "module": "Performance/Talent Management",
+                "risk_level": "Medium",
+                "risk_type": "Downsell",
+                "risk_timing": "Renewal",
+                "risk_indicator": "Product Gaps"
+            }
+        ]

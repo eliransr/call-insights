@@ -1,0 +1,35 @@
+{
+  "agent_name": "Demo Call Attributes",
+  "execution_type": "parallel",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/demo-call-attributes/instructions.txt",
+  "mandatory": false,
+  "display_action_description": "Extract custom attributes.",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.1,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [],
+  "result_handler": [
+    {
+      "action": "demo_call_attributes"
+    }
+  ],
+  "agent_filter": {
+    "andAll": [
+      {
+        "in": {
+          "key": "call_type",
+          "value": [
+            "Demo Call"
+          ]
+        }
+      }
+    ]
+  },
+  "cache_mode": {
+    "active": true,
+    "hit_action": "use_cache"
+  }
+}

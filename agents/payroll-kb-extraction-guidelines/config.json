@@ -1,0 +1,59 @@
+{
+  "agent_name": "Payroll KB Extraction Guidelines",
+  "execution_type": "parallel",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/payroll-kb-extraction-guidelines/instructions.txt",
+  "mandatory": false,
+  "active": true,
+  "display_action_description": "Extract payroll knowledge base guidelines for demo calls in UK and US regions.",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.2,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [
+     {
+      "tool_name": "get_account_basic_information",
+      "tool_invocation_name": "get_account_basic_information",
+      "source_type": "workato",
+      "mandatory": true,
+      "filter_tool": true,
+      "payload": [
+        {
+          "key": "account_id",
+          "value": "{account_id}"
+        }
+      ]
+    }
+  ],
+  "result_handler": [
+    {
+      "action": "call_insights_snowflake_handler"
+    }
+  ],
+  "agent_filter": {
+    "andAll": [
+      {
+        "in": {
+          "key": "call_type",
+          "value": [
+            "Demo Call"
+          ]
+        }
+      },
+       {
+        "in": {
+          "key": "get_account_basic_information.region",
+          "value": [
+            "UK",
+            "Americas"
+          ]
+        }
+      }
+    ]
+  },
+    "cache_mode": {
+      "active": true,
+      "hit_action": "continue"
+  }
+}

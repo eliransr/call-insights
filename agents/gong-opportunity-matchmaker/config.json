@@ -1,0 +1,64 @@
+{
+  "agent_name": "Gong Opportunity Matchmaker",
+  "execution_type": "parallel",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/gong-opportunity-matchmaker/instructions.txt",
+  "mandatory": false,
+  "display_action_description": "Analyze the call transcript to match the call to an opportunity of the account.",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.1,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [
+    {
+      "tool_name": "available_modules",
+      "tool_invocation_name": "available_modules",
+      "source_type": "workato",
+      "mandatory": true,
+      "payload": []
+    },
+    {
+      "tool_name": "get-account-opportunities",
+      "tool_invocation_name": "get-account-opportunities",
+      "source_type": "workato",
+      "mandatory": true,
+      "filter_tool": true,
+      "payload": [
+        {
+          "key": "account_id",
+          "value": "{account_id}"
+        }
+      ]
+    }
+  ],
+  "result_handler": [
+    {
+      "action": "gong_opp_matchmaker_insert"
+    },
+    {
+      "action": "call_insights_snowflake_handler"
+    }
+  ],
+  "agent_filter": {
+    "andAll": [
+      {
+        "in": {
+          "key": "call_type",
+          "value": [
+            "CS Ongoing Adoption Call",
+            "CS Business Review",
+            "BKO Call",
+            "Implementation Call",
+            "CS Unrecognized",
+            "CS Commercial/Upsell Call"
+          ]
+        }
+      }
+    ]
+  },
+  "cache_mode": {
+    "active": true,
+    "hit_action": "use_cache"
+  }
+}

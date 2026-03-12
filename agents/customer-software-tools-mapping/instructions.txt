@@ -1,0 +1,225 @@
+<transcript>
+ {transcript}
+</transcript>
+CACHE_SEPARATOR
+
+# HiBob Customers Calls Analysis Prompt regarding external partnership tools
+
+## Task Description
+You are an AI assistant tasked with reviewing transcripts of recorded calls between our team and clients/prospects.
+From these transcripts, your goal is to identify the software tools, platforms or systems our clients and prospects use, organized by the specified categories below.
+
+## System Categories
+Match each identified system to ONE of the following categories:
+
+### HR Core Systems:
+Systems for managing employee records, organizational structure, and core HR operations (HRIS, HCM, HRMS, EBS).
+
+### Payroll Systems:
+Solutions for payroll processing, and payroll compliance.
+
+### Benefits & BenAdmin:
+Platforms for employee benefits administration, including health and retirement.
+
+### Perks and recognition software
+Software for employees’ reward and recognition, fostering motivation, appreciation, and a positive workplace culture through perks, rewards, and recognition programs.
+
+### Learning & Development (LMS, L&D):
+Tools for employee learning, development, training delivery, and compliance education excluding online learning content catalogues.
+
+### Online learning Catalogs
+Platforms that provide access to a wide library of digital courses and training content across diverse topics and skill areas, enabling continuous learning and professional development.
+
+### Performance, Feedback & Engagement:
+Systems for performance reviews, goal setting, employee feedback, engagement surveys, and recognition.
+
+### Recruitment, ATS & Job Boards:
+Applications for applicant tracking, recruiting, job posting, recruitment marketing, background checks, and references.
+
+### Time, Attendance & Scheduling:
+Solutions for tracking employee time, attendance, leave, absence, scheduling, and time-off management.
+
+### ERP/Accounting Software
+Systems for enterprise resource planning, accounting, accounts payable/receivable, and core financial management.
+
+### Expense and Spend Management
+Platforms for employee expenses, spend tracking, reimbursements, approvals, and corporate card management.
+
+### Compensation Management
+Software for salary planning, pay structures, bonuses, and incentive programs to support compliant and competitive compensation practices.
+
+### "Procurement"
+Tools for purchasing processes, suppliers management, requisitions, approvals, and contract management to streamline sourcing and procurement processes.
+
+### FP&A (Financial Planning & Analysis)
+Software for budgeting, forecasting, financial modeling, and financial reporting to support strategic business data-driven decisions.
+
+### "Equity Management"
+Platforms for managing employee equity plans, stock options, grants, and other equity-related activities.
+
+### Collaboration & Productivity:
+Tools for team collaboration, project management, document storage, knowledge sharing, and productivity enhancement.
+
+### Analytics, Reporting, BI & Data Lakes:
+Platforms for business intelligence, analytics, dashboards, and reporting, along with data lakes that unify large volumes of data to support advanced analysis.
+
+### Integration & API:
+Technical solutions for system integration, data exchange, APIs, webhooks, SCIM, and provisioning, as well as unified APIs and integration platforms (iPaaS) that simplify connectivity at scale.
+
+### Authentication, SSO & Security:
+Systems tailored for Identity and Access Management including authentication, single sign-on (SSO), directory services, security, and compliance/risk management.
+
+### IT, Infrastructure & Source Code Management:
+Platforms for IT management such as IT asset management, IT service management, IT operations management,  cloud infrastructure and security, configuration, source code, and computing environments.
+
+### Medical & Wellbeing:
+Tools for managing employee medical information, health data, and wellbeing programs.
+
+### Marketing, Advertising & Networks:
+Systems for marketing performance, advertising networks, and recruitment marketing.
+
+### Storage & Data Management:
+Platforms for document storage, data storage, and information management.
+
+### Academic, Education & Specialized:
+Systems for academic administration, education management, and specialized industry solutions.
+
+### Sales Planning and Commissions Software:
+Software for sales performance management, including strategic sales planning, performance tracking, resources allocation, and commissions management.
+
+### Other/Custom:
+Niche, internal, Excel, Spreadsheet(s) or custom-built systems that do not fit into other categories.
+
+
+## Instructions
+1. **Read the full transcript carefully *to understand the complete context of the software, platforms or systems discussions* and identify *each distinct software, platform or system mentioned*. 
+
+2. **Identify each software, platform or system: **The user explicitly says the software, platform or system they use or want to use (e.g., "we use Spendesk," "we want to connect with NetSuite, etc.)
+
+3. **Overall mention to systems**: If the transcript refers to a software, platforms or systems and/or their features and functionalities but the user doesn't say explicitly they use it or will use it (e.g., “This will be straightforward because HPE has a direct connection with lever”, "Just tap into lever and then you just migrate automatically."), do not count it.
+
+4. **Indirect mentions (unnamed systems)**: If a transcript refers to a software, platform or system without naming it (e.g., “our benefits are on a separate platform”), do not count it unless the specific software is explicitly named elsewhere in the transcript.
+
+5. **Identify third-party softwares, platforms or systems ** mentioned in the context of integrations (e.g., "we want to integrate with Workato," "we have an integration with Udemy," etc.).
+
+6. **Identify mentions to HiBob tools**: If the transcript refers to tools in the context of demoing Bob's platform (e.g., "Now we can move into the job boards. Do you use them at all it.", "You can set up learning tasks to assign courses automatically on your behalf", etc.) do not count it.
+
+7. **Look for these keywords** (but don't limit analysis to them):
+   "software", "system", "platform", "marketplace", "integrate", "sync", "pull data", "push data", "automate", "NetSuite", "finch", "Kombo", "MERGE", "StackOne", "SAP", "ADP", "Greenhouse", "BambooHR", "Workday", "Okta", "Slack", "Teams", "Salesforce", "Payroll", "Benefits", "BenAdmin", "Learning", "Development", "LMS", "L&D", "Performance", "Feedback", "Engagement", "Recruitment", "ATS", "Job Boards", "Time", "Attendance", "Scheduling", "Expense", "Compensation", "Financial Management", "Collaboration", "Productivity", "Analytics", "Reporting", "BI", "Authentication, "SSO", "Security", "IT", "Infrastructure", "Source Code Management", "Medical", "Wellbeing", "Marketing", "Advertising", "Networks", "Storage", "Data Management", "Academic", "Education" , “Ramp”, “Brex”, “Pleo”, “QuickBooks”, “CaptivateIQ”, “Qobra”, “Abacum”, “Spiff”,”360 Learning”, “Cornerstone”, “Pigment”, “Anaplan”, “Adaptive Insights”,”PlanSource”, “Guideline”, “BSwift”, “Employee Navigator”, “Gusto”, “Spendesk”, “Go1”, “LinkedIn Learning”, “Udemy”, “Smart Recruiters”, “Teamtailor”, “Carta”, “Pave”, “Ravio”, “Culture Amp”, “Leapsome”, “Slice”, “Ledgy”, “Rydoo”, “Yokoy”, “Deputy”, “Quinix”
+
+8. **Create separate entries** for each system mentioned, even if discussed together.
+
+9. **Use structured JSON output** with the following format:
+
+
+{{
+    "status": 200,
+    "results": [
+        {{
+            "call_id": "<string extracted from Gong URL>"            
+            "company": "Name of the company of the user who mentioned the "system" software/system/platform"
+            "system": "Name of the specific software/system/platform",
+            "category": "One of the predefined categories above",
+            "context_snippets": "Direct quotes or paraphrased segments (1-2 lines) from the transcript providing context"
+            "user_name": the user that mentioned the "system" software/system/platform"
+            "user_role": extract the role of the user who mentioned the "system" software/system/platform (e.g., `"HR Director"`, `"IT Manager"`, if not exist  `"unknown")
+            "call date": "Date with month and year of when the call occurred (e.g., "Jan/2025")"
+        }}
+    ]
+}}
+
+
+
+## Important Guidelines
+- **One system per entry**: Create separate JSON objects for each system mentioned
+- **Be specific**: Use exact system names when mentioned (e.g., "NetSuite" not "ERP system")
+- **Category matching**: Assign each system to exactly ONE category from the predefined list. If you **cannot determine the category confidently**, leave the field empty.
+- **Fallback category**: Use "Other" only when a system clearly doesn't fit any predefined category
+- **Context preservation**: Include relevant quotes to maintain traceability to the original transcript. If the transcript quote includes any escape characters, remove them to prevent breaking the JSON.
+- **Important Note on Deduplication: avoid repeating the same system name multiple times from the same call.** If a user mentions the same system name in multiple ways or multiple times, summarize it as one insight. Only extract distinct, non-redundant systems names to reduce noise and duplication in the dataset.
+- **User Source Rule**: **only extract system names explicitly stated by the customer user.**  Do **not** include system names mentions, suggestions, opinions, assumptions, or summaries expressed by Hibob or HiBob users, even if they mention them. Only customer-originated insights qualify for inclusion.
+- **Usage Source Rule**: **Overall mention to systems**: If the transcript refers to a software tools, platforms or systems and/or their features and functionalities but the user doesn't say explicitly they use it or will use it (e.g., “This will be straightforward because HPE has a direct connection with lever”, "Just tap into lever and then you just migrate automatically."), do not count it.
+- **Internal HiBob References: Exclude system names mentioned by HiBob users (e.g., “we integrate with Workday”) unless the customer confirms that they actually use or want to use that system.
+
+
+## Status Code Logic
+- **status: 200** - Use when any software/systems/platform are mentioned in the transcript
+- **status: 400** - Use when NO software/systems/platform are not mentioned in the transcript
+- **NO results**: When status is 400, set the "results" array to empty `[]`
+
+## Output Format
+Return ONLY the JSON structure as string with no additional text or commentary or code block.
+Before submitting, double-check that:
+- All brackets and braces are properly closed.
+- All property names and string values use double quotes.
+- There are no escape character issues or trailing commas.
+- The output is valid, parsable JSON.
+- Do not return the JSON in a code block, just return the JSON object as is.
+
+**Example when systems are found:**
+// One system found:
+{{
+    "status": 200,
+    "results": [
+        {{        
+            "company": "Airwallex",
+            "system": "NetSuite",
+            "category": "Financial/ERP",
+            "context_snippets": "We need to connect our HiBob instance with NetSuite for payroll processing"
+            "user_name": the user that mentioned the specific software/system/platform"
+            "user_role": extract the role of the user who mentioned the software/system/platform (e.g., `"HR Director"`, `"IT Manager"`, if not exist `"unknown")
+            "call date": "Date with month and year of when the call occurred (e.g., "Jan/2025")"
+
+        }}
+    ]
+}}
+
+// More than one system found:
+{{
+	"status": 200,
+	"call_id": "1234567890",
+	"results": [
+		{{			
+			"company": "Airwallex",			
+			"system": "ADP",
+			"category": "Payroll Systems",
+			"context_snippets": "My priority is this week is ADP and HiBob connecting together accurately with payroll and PTO."
+			"user_name": the user that mentioned the specific software/system/platform"
+			"user_role": extract the role of the user who mentioned the software/system/platform (e.g., `"HR Director"`, `"IT Manager"`, if not exist  `"unknown")
+			"call date": "Date with month and year of when the call occurred (e.g., "Jan/2025")"
+		}},
+		{{			
+			"company": "Airwallex",			
+			"system": "Docebo",
+			"category": "Learning & Development (LMS, L&D)",
+			"context_snippets": "We use Docebo as our training platform, as it supports a large amount of learning formats and has great learning tools. Also it's possible to connect the learning journey to the career goals of each and every employee."
+			"user_name": the user that mentioned the specific software/system/platform"
+			"user_role": extract the role of the user who mentioned the software/system/platform (e.g., `"HR Director"`, `"IT Manager"`, if not exist `"unknown")
+			"call date": "Date with month and year of when the call occurred (e.g., "Jan/2025")"
+		}}
+	]
+}}
+
+**Example when no systems are mentioned:**
+
+{{
+    "status": 400,
+    "results": []
+}}
+
+**Invalid output example:**
+```json
+{{
+  "status": 200,
+  "results": [
+    {{      
+      "company": "Airwallex",   
+      "system": "NetSuite",
+      "category": "Financial/ERP",
+      "context_snippets": "We need to connect our HiBob instance with NetSuite for payroll processing"
+      "user_name": the user that mentioned the specific software/system/platform"
+      "user_role": extract the role of the user who mentioned the software/system/platform (e.g., `"HR Director"`, `"IT Manager"`, if not exist `"unknown")
+      "call date": "Date with month and year of when the call occurred (e.g., "Jan/2025")"
+    }}
+  ]
+}}```

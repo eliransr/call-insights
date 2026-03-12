@@ -1,0 +1,89 @@
+{
+  "agent_name": "Risk Analysis",
+  "execution_type": "single",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/risk-analysis/instructions.txt",
+  "mandatory": false,
+  "display_action_description": "Analyze the call transcript to identify and categorize risks raised by the customer regarding current modules or the Bob platform. Classify risks based on predefined indicators, assess their level, type, and timing, and provide actionable insights.",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.2,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [
+    {
+      "tool_name": "available_modules",
+      "tool_invocation_name": "available_modules",
+      "source_type": "workato",
+      "mandatory": true,
+      "payload": []
+    },
+    {
+      "tool_name": "customer_modules",
+      "tool_invocation_name": "customer_modules",
+      "source_type": "workato",
+      "mandatory": true,
+      "payload": [
+        {
+          "key": "account_id",
+          "value": "{account_id}"
+        }
+      ]
+    },
+    {
+      "tool_name": "get_account_basic_information",
+      "tool_invocation_name": "get_account_basic_information",
+      "source_type": "workato",
+      "mandatory": true,
+      "payload": [
+        {
+          "key": "account_id",
+          "value": "{account_id}"
+        }
+      ]
+    },
+    {
+      "tool_name": "account_excluded_modules",
+      "tool_invocation_name": "account_excluded_modules",
+      "source_type": "workato",
+      "mandatory": true,
+      "payload": [
+        {
+          "key": "account_id",
+          "value": "{account_id}"
+        },
+        {
+          "key": "object_type",
+          "value": "Risk Analysis"
+        }
+      ]
+    }
+  ],
+  "result_handler": [
+    {
+      "action": "risk_analysis_insert"
+    }
+  ],
+  "agent_filter": {
+    "andAll": [
+      {
+        "in": {
+          "key": "call_type",
+          "value": [
+            "CS Ongoing Adoption Call",
+            "CS Commercial/Upsell Call",
+            "CS Business Review",
+            "BKO Call",
+            "Implementation Call",
+            "CS Unrecognized",
+            "QBR Call"
+          ]
+        }
+      }
+    ]
+  },
+  "cache_mode": {
+    "active": true,
+    "hit_action": "use_cache"
+  }
+}

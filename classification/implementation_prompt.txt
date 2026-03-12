@@ -1,0 +1,14 @@
+Call Type: 'Implementation Call'
+  * Account Status is Customer
+  * Primary User Role is Implementation
+  * Primary User Profile is Professional Services
+
+  Objectives
+  1. Prioritize and define objectives for the implementation process.
+  2. Review timelines for completing implementation tasks and milestones.
+  3. Provide recommendations on best practices for maximizing the value of Bob.
+  4. Conduct feature-specific discovery and discuss use cases.
+  5. Address product configuration, integration needs, system requirements, or customizations.
+  6. Troubleshoot technical issues and align the customer on the technical setup.
+  7. Perform User Interface Testing (UIT) with the customer to validate functionality.
+  8. Technical Setup or Configuration

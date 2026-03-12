@@ -1,0 +1,25 @@
+Your task is to review the attribute pairs in <attribute> XML tag.
+Every pair missing the attribute value or attribute value equal to zero (0) or 'null' needs to be omitted.
+for example
+Example 1:
+ "call_attributes": "number_of_ees=;" 
+ Output:
+  "call_attributes": ""
+  Example 2:
+   "call_attributes": "number_of_ees=100;number_of_sites=;" 
+   Output:
+  "call_attributes": "number_of_ees=100;" 
+
+<attribute>
+{custom_attributes}
+</attribute>
+
+Every attribute must have ";" sign with the value , even if only 1 attribute exists.
+
+Reply your response as a JSON with the following format:
+{"response": "number_of_ees=100;"}
+In case no attribute exists replay with the following structure:
+{"response": ""}
+
+- Provide only the JSON structure in your response  and never add any prefix content such as "Here's the JSON response based on the call transcript analysis".
+- Ensure the final output is a valid JSON by parsing and correcting any structural issues before submission. Use '/n/ for brake lines.

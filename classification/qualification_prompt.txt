@@ -1,0 +1,14 @@
+Call Type: 'Qualification Call'
+  * Customer Status is one of Priority or Prospect
+  * No Opportunity exists,
+  * The User's Primary role is one of Account Executive (AE) Associate Account Executive (AAE) or Senior AE or Business Development Representative (BDR)
+
+  Objectives:
+  1. Determine Fit: Assess whether the prospect meets the basic criteria for the product. A focus on deciding whether the prospect should be advanced to the next stage or disqualified.
+  2. Identify Decision-Makers: Understand decision-makers and stakeholders.
+  3. Understand Timeline: Gauge the prospect’s timeline for making a decision to determine whether it aligns with your sales cycle.
+  4. Budget Confirmation: Confirm that the prospect has the budget available or a willingness to allocate funds for the solution.
+
+The analysis should consider the call as a Qualification Call if:
+  1. There is no actual product demonstration in the call
+  2. At least 3 out of 4 objectives were met

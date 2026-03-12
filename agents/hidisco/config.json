@@ -1,0 +1,35 @@
+{
+  "agent_name": "Hidisco",
+  "execution_type": "parallel",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/hidisco/instructions.txt",
+  "mandatory": false,
+  "display_action_description": "Extract PANTS insights for qualification call",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.2,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [],
+  "active": true,
+  "result_handler": [
+    {
+      "action": "call_insights_snowflake_handler"
+    },
+    {
+      "action": "hidisco-pants"
+    }
+  ],
+  "agent_filter": {
+    "andAll": [
+      {
+        "in": {
+          "key": "call_type",
+          "value": [
+            "Qualification Call"
+          ]
+        }
+      }
+    ]
+  }
+}

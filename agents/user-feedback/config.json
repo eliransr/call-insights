@@ -1,0 +1,41 @@
+{
+  "agent_name": "User Feedback",
+  "execution_type": "parallel",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/user-feedback/instructions.txt",
+  "mandatory": false,
+  "active": false,
+  "display_action_description": "Analyze the call transcript to extract customer user feedback.",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.1,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [],
+  "result_handler": [
+    {
+      "action": "call_insights_snowflake_handler"
+    }
+  ],
+  "agent_filter": {
+    "andAll": [
+      {
+        "in": {
+          "key": "call_type",
+          "value": [
+            "CS Ongoing Adoption Call",
+            "CS Commercial/Upsell Call",
+            "CS Business Review",
+            "BKO Call",
+            "Implementation Call",
+            "CS Unrecognized"
+          ]
+        }
+      }
+    ]
+  },
+  "cache_mode": {
+    "active": true,
+    "hit_action": "use_cache"
+  }
+}

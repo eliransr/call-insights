@@ -1,0 +1,15 @@
+CALL_DETAILS
+<details>
+{call_details_object}
+</details>
+CALL_TRANSCRIPT
+<transcript>
+{transcript}
+</transcript>
+OPPORTUNITY_DETAILS
+<opportunity>
+{opportunity_details_object}
+</opportunity>
+Determine if the CALL and the OPPORTUNITY are related.  
+If related, assign a confidence level and provide supporting evidence.  
+If not, return `"is_related": false` **and include evidence explaining why the call and opportunity do not match.**

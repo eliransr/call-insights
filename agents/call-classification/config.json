@@ -1,0 +1,45 @@
+{
+  "agent_name": "Call Classification",
+  "execution_type": "single",
+  "instructions": "genai-data/call_insights/{call_id}/call_classify_prompt.txt",
+  "mandatory": true,
+  "display_action_description": "Classify the call based on its content and context.",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.3,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [
+    {
+      "tool_name": "transcript",
+      "tool_invocation_name": "get_gong_transcript",
+      "source_type": "workato",
+      "mandatory": true,
+      "payload": [
+        {
+          "key": "call_id",
+          "value": "{call_id}"
+        }
+      ]
+    }
+  ],
+  "active": true,
+  "result_handler": [
+    {
+      "action": "call_classification"
+    },
+    {
+      "action": "test_call_classification_type"
+    }
+  ],
+  "agent_filter": {},
+  "cache_mode": {
+    "active": true,
+    "hit_action": "use_cache"
+  }
+}
+
+
+
+

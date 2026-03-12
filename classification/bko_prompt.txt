@@ -1,0 +1,18 @@
+Call Type: 'BKO Call'
+ * Account Status is Customer
+ * Contract Start Date is not earlier than 2 months before date: Today Date(you can find this data in <Call_Information>)
+ * Primary User Role is one of the following CSM or Director
+ * Primary User Profile is one of the following : Customer Success or Customer Success Manager
+ * Customer Does not have a success plan
+
+  Objectives
+  1. Introduce the project team, goals, and timelines.
+  2. Discuss high-level objectives and align on success criteria.
+  3. Set up communication protocols and define the project’s initial roadmap.
+  4. Establish expectations around project deliverables and milestones.
+  5. Focus on setting the foundation for future engagement.
+  6. Provide an overview of relevant modules to ensure alignment.
+  7. Module Overviews and Goals Alignment Likely BKO.
+  8. Consider the customer’s stage in their journey
+     * Early-stage onboarding or planning
+

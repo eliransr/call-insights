@@ -1,0 +1,58 @@
+{
+  "agent_name": "Payroll UK Decision",
+  "execution_type": "parallel",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/payroll-uk-decision/instructions.txt",
+  "mandatory": false,
+  "display_action_description": "Analyze the call transcript to identify and categorize discussions related to the **Payroll UK** module. Determine whether the topic was raised by the customer or the sales representative. Extract key conversation details, including a summary, participant list from HiBob, customer identity, and specific mentions of Payroll UK. Provide structured insights, including a discussion summary and the initiator of the Payroll UK topic.",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.2,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [
+    {
+      "tool_name": "get_account_basic_information",
+      "tool_invocation_name": "get_account_basic_information",
+      "source_type": "workato",
+      "mandatory": true,
+      "filter_tool": true,
+      "payload": [
+        {
+          "key": "account_id",
+          "value": "{account_id}"
+        }
+      ]
+    }
+  ],
+  "result_handler": [
+    {
+      "action": "payroll_uk_decision"
+    }
+  ],
+  "agent_filter": {
+    "andAll": [
+      {
+        "in": {
+          "key": "call_type",
+          "value": [
+            "Demo Call",
+            "Meeting",
+            "Qualification Call",
+            "Sales Unrecognized"
+          ]
+        }
+      },
+      {
+        "equals": {
+          "key": "get_account_basic_information.region",
+          "value": "UK"
+        }
+      }
+    ]
+  },
+  "cache_mode": {
+    "active": true,
+    "hit_action": "use_cache"
+  }
+}

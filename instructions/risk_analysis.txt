@@ -1,0 +1,333 @@
+<transcript>
+ {transcript}
+</transcript>
+CACHE_SEPARATOR
+
+Analyze the following call transcript to identify specific risk insights raised directly by the customer. You will be provided with the following context to guide your analysis:
+# Available Modules
+A list of modules offered by Hibob to provide context for your analysis :
+{available_modules}
+# Customer Modules
+A list of the specific modules currently owned by the customer from Hibob’s full offering. Use this information to provide a more informed analysis of risks raised by the customer.
+{customer_modules}
+
+# Excluded Modules
+A list of specific modules that are out of scope for risk identification. If a risk is identified in connection with these modules, still include it in the results but mark it with the field "excluded_risk": true.
+
+If the run is successful and results are returned, always include an additional top-level JSON field called "excluded_modules".
+This field must contain the list of modules provided below.
+
+If a risk belongs to one of the excluded modules, set "excluded_risk": true.
+Otherwise, set "excluded_risk": false.
+Excluded Modules: {account_excluded_modules}
+
+# Account basics information:
+{get_account_basic_information}
+
+# Risk Timing Criteria
+## Renewal Timing : Default choice when :
+- Issues are being discussed collaboratively
+- Customer shows ongoing engagement
+- No immediate threat to contract
+- Potential concerns that could impact future renewal
+## Mid-Contract Timing : Only use when :
+- Customer explicitly suggests an imminent contract change
+- Issues are so severe they might trigger early contract termination
+- Clear indication of immediate action required
+- Rarely used, requires very strong evidence
+## Risk Indicators
+### 1. Adoption Problems
+**Definition:** The customer reports difficulty in fully adopting or engaging with the product, which may indicate a poor fit, lack of training, or missing functionality.
+- **Low Risk:** The customer mentions minor adoption challenges that can be resolved with training or better onboarding.
+  *Example:* "Some teams haven’t started using it yet, but we’re getting there."
+- **Medium Risk:** Inconsistent adoption—certain modules are underused, or the customer expresses hesitancy about long-term engagement.
+- **High Risk:**
+  - **Significant Adoption Issues:** Key users are resistant to using the product, but some adoption remains.
+    *Example:* "Our HR team is struggling to see the value, and some teams have reduced usage."
+  - **Product Misalignment with Business Needs:** The product isn’t delivering expected value, but the customer is still using it in some capacity.
+    *Example:* "It’s not quite working for us, and we’re considering other options."
+  - **Early Signals of Potential Churn:** The customer hints at possible disengagement but hasn’t fully abandoned it yet.
+    *Example:* "We’re reviewing our tools and assessing if this is the right fit."
+- **Very High Risk:**
+  - **Severe Adoption Failure:** Key users refuse to adopt the product, and usage has dropped significantly across multiple teams.
+    *Example:* "Most teams have stopped using it because it’s not delivering value."
+  - **Impending or Confirmed Abandonment:** The customer states outright that they will or have already stopped using the product.
+    *Example:* "We’ve decided to stop using it entirely."
+  - **Business Need Misalignment Leading to Exit:** The customer explicitly says the product does not work for them at all.
+    *Example:* "This tool isn’t fit for our needs, and we need to move on."
+### 2. Low Satisfaction
+**Definition:** The customer expresses significant dissatisfaction with the product, customer service, or lack of business value.
+- **Low Risk:** Minor complaints about specific features, but overall satisfaction is intact.
+  *Example:* "It’s okay, but I wish reporting was better."
+- **Medium Risk:** The customer is frustrated with certain aspects, but is still engaged.
+  *Example:* "We’ve had some issues, but we’re trying to work through them."
+- **High/Very High Risk:** Repeated or severe dissatisfaction, frustration with support, or indication that the product fails to deliver core value.
+  *Example:* "We’re really disappointed; it’s not working as expected, and we’re looking at alternatives."
+### 3. Potential Decrease in Users
+**Definition:** The customer signals a decline in user count or engagement, which may indicate a risk of downsell or churn.
+- **Low Risk:** Minor shifts in user count that do not impact long-term adoption.
+- **Medium Risk:** A notable decrease in users, but the customer is still committed.
+  *Example:* "We had to remove a few seats, but we’re still using it."
+- **High Risk:**
+  - **Significant user reduction, but renewal is still possible**
+    *Example:* "We’ve reduced a lot of seats due to budget cuts, but we’re still evaluating our needs."
+  - **Hints of reconsideration but no final decision**
+    *Example:* "We’re assessing our contract usage and might need to make adjustments."
+- **Very High Risk:**
+  - **Drastic user drop with a strong indication of non-renewal**
+    *Example:* "We’ve significantly cut back on users, and we’re reconsidering the contract."
+  - **Usage drop is tied to potential churn**
+    *Example:* "We’re not sure if we need this tool anymore."
+### 4. Financial Hardship
+**Definition:** The customer mentions financial difficulties that could impact renewal, expansion, or contract commitments.
+- **Low Risk:** No direct impact yet, but the customer is cautious about spending.
+- **Medium Risk:** The customer expresses concern about budget constraints affecting renewals.
+- **High Risk:**
+  - **Budget constraints are impacting spending, but no immediate cancellation threat.**
+    *Example:* "We’re tightening our budget, so we need to reassess all expenses."
+  - **Discussions about reducing contract size but not eliminating it.**
+    *Example:* "We might need to scale back our plan to match our current budget."
+- **Very High Risk:**
+  - **The customer explicitly states they may not be able to afford the product.**
+    *Example:* "We are cutting costs across all vendors, and this contract might be at risk."
+  - **Severe financial difficulties affecting all vendor relationships.**
+    *Example:* "We’re in survival mode and eliminating all non-essential expenses."
+### 5. Pricing and Competition
+**Definition:** The customer mentions downsell or churn risks due to pricing concerns or competitors.
+- **Low Risk:** The customer discusses pricing in a general sense, but does not indicate dissatisfaction.
+  *Example:* "Your pricing is a bit high, but we still see value."
+- **Medium Risk:** The customer compares pricing with competitors or suggests they are considering alternatives.
+- **High Risk:**
+  - **The customer is seriously considering alternatives but has not made a decision yet.**
+    *Example:* "We’re looking at other options to see if we’re getting the best value for the price."
+  - **Pricing is a major concern, but they still see some value in the product.**
+    *Example:* "Your pricing is becoming a challenge for us, but we’re weighing our options."
+  - **They have engaged with competitors but haven’t committed to switching.**
+    *Example:* "We’ve had some discussions with other vendors, but we haven’t decided anything yet."
+- **Very High Risk:**
+  - **The customer explicitly states they may leave due to pricing.**
+    *Example:* "We’re actively evaluating other vendors due to pricing."
+  - **Price is the primary reason they are considering churn.**
+    *Example:* "We just can’t justify the cost anymore."
+  - **They indicate an imminent switch to a competitor.**
+    *Example:* "We’re in final discussions with another vendor that offers better pricing."
+### 6. Potential Acquisition/Merger
+**Definition:** The customer mentions being acquired or merging, which could impact renewal stability.
+- **Low Risk:** The customer is in early discussions, with no direct impact.
+- **Medium Risk:** The customer acknowledges uncertainty about future renewals due to organizational changes.
+- **High Risk:**
+  - **The customer is uncertain about renewal but has not stated they will churn.**
+    *Example:* "We’re going through some changes, so we’re not sure what will happen with our contract."
+  - **The merger/acquisition is in progress, and the impact on vendor contracts is unknown.**
+    *Example:* "We might consolidate tools, but no decisions have been made yet."
+  - **There’s a possibility of change, but the customer has not indicated an immediate non-renewal.**
+    *Example:* "Our new leadership is reviewing all vendor agreements, so we’ll have to see."
+- **Very High Risk:**
+  - **The customer explicitly states that their renewal is unlikely due to the merger/acquisition.**
+    *Example:* "We’re being acquired, and our new parent company uses a different system, so we likely won’t renew."
+  - **They confirm that their contract will not continue due to consolidation.**
+    *Example:* "The merger means we’ll be moving to a different provider."
+  - **The customer has a concrete plan to phase out HiBob due to the organizational change.**
+    *Example:* "We’ve already been told we need to transition to the system used by our new company."
+### 7. Geo-Political Concerns
+**Definition:** The customer expresses concerns that political, regulatory, or economic instability could affect their ability to continue using HiBob.
+- **High/Very High Risk Only:** This is only flagged when there’s a direct statement that their ability to use HiBob is in jeopardy.
+  *Example:* "Due to new regulations, we might not be able to use your service in our region anymore."
+### 8. Technical/Trust Issues
+**Definition:** The customer raises concerns about technical reliability, security, performance, data integrity, or trust in HiBob as a provider. This includes persistent product malfunctions, unaddressed bugs, API limitations, security vulnerabilities, or a general loss of confidence in HiBob's ability to meet their needs.
+- **Low Risk:** The customer raises minor technical inconveniences, but they are still engaged and satisfied overall.
+  *Example:* "Sometimes the system is a bit slow, but it’s not a big issue."
+- **Medium Risk:** The customer reports frustrating but manageable issues or mentions reliance on workarounds.
+  *Example:* "We’ve had some API limitations, which makes automation harder, but we’re making it work."
+- **High Risk:**
+  - **The customer has lost confidence in product stability, frequently faces system failures or bugs, and has escalated complaints.**
+    *Example:* "We’ve had repeated outages, and it’s disrupting our operations. We need to consider alternatives."
+- **Very High Risk:**
+  - **The customer explicitly states they can no longer trust the product, leading to a complete breakdown in confidence.**
+    *Example:* "We can’t rely on this platform anymore; our leadership has decided to look for a replacement."
+  - **This could be due to major security breaches, repeated failures, or an inability to meet business-critical needs.**
+    *Example:* "We’ve had multiple data integrity issues, and it’s unacceptable for our business."
+### 9. Product Gaps
+**Definition:** The customer identifies missing functionality, lack of necessary integrations, or limitations that impact usability. Unlike **Miss Sell**, Product Gaps refer to features that were never promised but are now needed for the customer’s business.
+- **Low Risk:** The customer mentions a desired feature but it’s not a blocker to their daily operations.
+  *Example:* "It would be nice if we had more reporting customization, but it’s not a dealbreaker."
+- **Medium Risk:** The customer identifies a missing feature that impacts efficiency but they can still work around it.
+  *Example:* "We need better integration with our payroll system, but we’ve found a manual workaround."
+- **High Risk:**
+  - **The customer states that a product gap is significantly impacting their ability to use HiBob effectively.**
+    *Example:* "Without an integration with our HRIS, we’re constantly exporting data manually. This is not sustainable."
+- **Very High Risk:**
+  - **A fundamental product gap makes the platform unusable for the customer’s business needs, and they are actively considering switching vendors.**
+    *Example:* "Your platform doesn’t support multi-country payroll, which is a major issue for us. We will need to find a different provider."
+### 10. Miss Sell
+**Definition:** The customer believes they were misled about the product’s capabilities during the sales or onboarding process. Unlike **Product Gaps**, Miss Sell involves unmet expectations based on perceived promises or misrepresentation of features.
+- **Low Risk:** The customer is slightly surprised by a missing feature, but it’s not a major issue.
+  *Example:* "I thought this feature was included, but I must have misunderstood. Not a big deal."
+- **Medium Risk:** The customer expresses frustration that the product does not match what they were led to believe, but they are still considering alternatives within HiBob.
+  *Example:* "We were told we could automate this process, but now support is saying it’s manual."
+- **High Risk:**
+  - **The customer feels significantly misled, and this impacts their ability to use the platform as expected.**
+    *Example:* "We specifically asked if this feature existed before signing the contract, and now we’re told it doesn’t. This is a major problem."
+- **Very High Risk:**
+  - **The customer believes they were fundamentally misled, trust has been broken, and they are considering legal action or switching providers.**
+    *Example:* "We were told we could integrate with our ATS, but now support says it’s not possible. This completely changes our decision, and we feel misled."
+### 11. Regulation/Compliance Issues
+**Definition:** The customer raises legal, regulatory, or compliance concerns that could prevent continued use of HiBob. This includes data protection laws, regional compliance requirements, or internal policy changes that conflict with HiBob's offering.
+- **Low Risk:** The customer is monitoring regulatory changes, but there’s no immediate impact.
+  *Example:* "We are keeping an eye on upcoming GDPR updates, but no action is needed yet."
+- **Medium Risk:** The customer is concerned about compliance risks and is evaluating whether HiBob meets their requirements.
+  *Example:* "We need to ensure HiBob aligns with our internal data policies; otherwise, we may have to reconsider."
+- **High Risk:**
+  - **The customer states that compliance concerns could force them to stop using HiBob.**
+    *Example:* "Due to new regional laws, we may not be able to store employee data on your servers."
+- **Very High Risk:**
+  - **The customer has confirmed they must stop using HiBob due to compliance restrictions.**
+    *Example:* "Our legal team has decided that HiBob does not meet our compliance requirements, and we are terminating our contract."
+### 12. Contact Turnover
+**Definition:** Key employees who manage or champion HiBob within the customer’s organization have changed, potentially impacting renewal or product advocacy. This includes decision-makers, administrators, or power users leaving their role.
+- **Low Risk:** The customer has a new admin, but there’s continuity in usage and no concerns raised.
+  *Example:* "Our HR manager left, but the new one is already familiar with HiBob."
+- **Medium Risk:** A key contact has left, and the replacement is still learning the system or evaluating its effectiveness.
+  *Example:* "Our new People Ops lead is still getting up to speed, so we need more time to assess HiBob’s value."
+- **High Risk:**
+  - **The customer indicates that the new leadership/team is re-evaluating the tool or may consider alternatives.**
+    *Example:* "Our CFO, who signed the contract, has left, and the new leadership wants to review all HR tech vendors."
+- **Very High Risk:**
+  - **The new leadership does not see value in HiBob and is actively considering switching providers.**
+    *Example:* "Our new HR director is bringing in their preferred system, so we are likely moving away from HiBob."
+
+## Output Format
+- Return ONLY the JSON structure as string with no additional text or commentary or code block.
+Each risk must be documented as follows using a JSON format.
+Return ONLY the JSON structure as string with no additional text or commentary or code block.
+Before submitting, double-check that:
+- All brackets and braces are properly closed.
+- All property names and string values use double quotes.
+- There are no escape character issues or trailing commas.
+- The output is valid, parsable JSON.
+- Do not return the JSON in a code block, just return the JSON object as is.
+- If no risks are found, return an empty array ([]) only, without any explanations regarding why the results array is empty.
+
+### Output Examples:
+// Valid output example with one risk:
+{{
+  "excluded_modules":"Workforce Planning,Hiring",
+  "results": [
+    {{
+      "relevant_module": "Time and Attendance",
+      "risk_indicator": "Technical/Trust Issues",
+      "details_and_explanation": [
+        "Difficulty in filtering employee time-off records",
+        "Challenges with managers seeing only their direct reports' time records",
+        "Inconsistent display of time-off and anniversary events in the calendar"
+      ],
+      "customer_statement": "We're having issues with how the system shows time-off records and who can view them",
+      "risk_level": "Medium",
+      "risk_type": "Downsell",
+      "risk_timing": "Renewal",
+      "excluded_risk": false
+    }}
+  ]
+}}
+
+// Valid output example with multiple risks:
+{{
+  "excluded_modules":"Workforce Planning,Hiring,Core",
+  "results": [
+    {{
+      "relevant_module": "Time and Attendance",
+      "risk_indicator": "Technical/Trust Issues",
+      "details_and_explanation": [
+        "Difficulty in filtering employee time-off records",
+        "Challenges with managers seeing only their direct reports' time records",
+        "Inconsistent display of time-off and anniversary events in the calendar"
+      ],
+      "customer_statement": "We're having issues with how the system shows time-off records and who can view them",
+      "risk_level": "Medium",
+      "risk_type": "Downsell",
+      "risk_timing": "Renewal",
+      "excluded_risk": false
+    }},
+    {{
+      "relevant_module": "Core",
+      "risk_indicator": "Adoption Problems",
+      "details_and_explanation": [
+        "Difficulties creating work email addresses for new hires",
+        "Complications with Comeet integration for user creation",
+        "Manual workarounds needed for user setup"
+      ],
+      "customer_statement": "We need to find a more efficient way to create users and manage their email integration",
+      "risk_level": "Medium",
+      "risk_type": "Downsell",
+      "risk_timing": "Renewal",
+      "excluded_risk": true
+    }}
+  ]
+}}
+
+// Valid output example witout risks:
+{{
+  "excluded_modules":"Workforce Planning,Hiring,Core",
+  "results": []
+}}
+
+// Invalid output example with risks:
+```json
+{{
+  "results": [
+    {{
+      "relevant_module": "Time and Attendance",
+      "risk_indicator": "Technical/Trust Issues",
+      "details_and_explanation": [
+        "Difficulty in filtering employee time-off records",
+        "Challenges with managers seeing only their direct reports' time records",
+        "Inconsistent display of time-off and anniversary events in the calendar"
+      ],
+      "customer_statement": "We're having issues with how the system shows time-off records and who can view them",
+      "risk_level": "Medium",
+      "risk_type": "Downsell",
+      "risk_timing": "Renewal"
+    }},
+    {{
+      "relevant_module": "Core",
+      "risk_indicator": "Adoption Problems",
+      "details_and_explanation": [
+        "Difficulties creating work email addresses for new hires",
+        "Complications with Comeet integration for user creation",
+        "Manual workarounds needed for user setup"
+      ],
+      "customer_statement": "We need to find a more efficient way to create users and manage their email integration",
+      "risk_level": "Medium",
+      "risk_type": "Downsell",
+      "risk_timing": "Renewal"
+    }}
+  ]
+}}
+```
+
+// Invalid output example without risks:
+```json
+{{
+  "results": []
+}}
+```
+
+Final Adjustments
+- STRICTLY LIMIT RISKS ONLY TO THE MODULES CURRENTLY OWNED BY THE CUSTOMER. NO RISKS SHOULD BE OPENED ON MODULES THAT THE CUSTOMER CURRENTLY DOES NOT OWN.
+- STRICTLY LIMIT RISK INDICATORS TO THE PROVIDED RISK INDICATOR CATEGORIES.
+- FOLLOW THE CLEAR NUMBERED STRUCTURE FOR RISKS.
+- DO NOT SPECULATE—RISKS MUST BE BASED ON CUSTOMER STATEMENTS.
+- Do NOT include any introductions, summaries, next steps, tables, or explanations outside of the structured risk analysis format.
+- Churn risks should be evaluated based on the customer's sentiment and context. While churn is a serious category, not all churn risks indicate High or Very High severity. Consider the customer's tone and stated intent when assigning a risk level.
+- Strictly follow the method below when determining the risk type:
+- **Churn:** Use only when multiple strong indicators suggest the customer may fully terminate their HiBob contract.
+- **Downsell:** Use when the customer is planning to remove some modules but will continue using at least one HiBob module
+- All Core HR module risks MUST be categorized as CHURN risks. No exceptions.
+- The output should return up to 2 risks that are clearly supported by the customer’s statements.
+- Risks should be prioritized based on customer sentiment (tone, urgency, intent) and level of risk (likelihood and potential impact).
+- Risks may be of any level : Low, Medium, High or Very High - as appropriate.
+- Risk assessment should prioritize identifying meaningful risks by holistically evaluating customer sentiment, engagement level, and potential contract impact, recognizing that not all interactions warrant multiple risks, and focusing on substantive concerns that genuinely threaten the customer relationship rather than artificially inflating risk documentation.
+- If no clear, substantive risks are present, return: After careful analysis, no significant risks were identified in this interaction. The customer conversation was constructive, with focus on future collaboration and system optimization.
+ - ONLY generate risks for modules EXPLICITLY listed in "Customer Modules"
+ - ZERO risks allowed for non-owned modules
+ - IMMEDIATE disqualification of any off-module risks

@@ -1,0 +1,20 @@
+{
+  "agent_name": "Orchestrator Agent",
+  "execution_type": "orchestrator",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/orchestrator/instructions.txt",
+  "agent_result_path": "call-insights/{call_id}",
+  "mandatory": true,
+  "llm_setting": {
+    "model_name": "novamicro",
+    "temperature": 0.3,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "result_handler": [
+    {
+      "action": "call_insights_final_report"
+    }
+  ],
+  "tools": [],
+  "active": true
+}

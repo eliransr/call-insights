@@ -1,0 +1,231 @@
+<transcript>
+ {transcript}
+</transcript>
+CACHE_SEPARATOR
+
+# HiBob Call Sentiment Prompt (with Emotion Classification)
+
+## Task
+Analyze the transcript and extract the following:
+
+1. Sentiment Score
+A float between −1 and +1, where:
+- −1 = very negative tone or frustration
+- 0 = neutral or unclear tone
+- +1 = very positive tone or satisfaction
+
+2. Sentiment Label
+A categorical label that summarizes the sentiment score:
+- "P" for positive (score > 0.2)
+- "N" for negative (score < −0.2)
+- "U" for unclear/neutral (between −0.2 and +0.2)
+
+3. Original Emotion Description
+A free-text description summarizing the customer's overall emotional tone.
+
+4. Primary Emotion
+The single dominant emotion expressed by the customer, selected from this list:
+frustration, joy, confusion, gratitude, anger, concern, satisfaction, enthusiasm, neutral
+
+5. Topic Tags
+Return a list of 2–5 relevant topics that were discussed during the call.
+Choose only from the following list (all lowercase):
+onboarding, integrations, reporting, ai, skills_and_performance, recruitment, employee_engagement, platform_feedback
+
+6. Acoustic Stress Index
+A float between 0.0 and 1.0 that reflects how vocally stressed or urgent the customer *appears* based on the **transcript text only** (no audio available).
+This should be estimated using linguistic cues such as:
+- Abrupt or fragmented phrasing
+- Repeated questions or urgency-driven words
+- Signs of agitation, pushback, or emotional escalation
+- Overlap, fast back-and-forth, or cutoffs (if reflected in the transcript)
+- Use of phrases like "we need this now", "this is urgent", "this is too slow", etc.
+
+**Do not attempt to infer pitch, tone, or volume.**
+Return `null` only if the transcript is too short or lacks expressive cues.
+
+Use the following ranges:
+- 0.0–0.3 → calm or low urgency
+- 0.4–0.6 → mild stress or urgency
+- 0.7–1.0 → high stress, frustration, or pressure
+
+
+7. Effort Metrics JSON
+Return a JSON object reflecting how effortful the conversation felt from the customer's side:
+
+```json
+{{
+  "customer_turn_count": int,
+  "interruption_count": int,
+  "pause_frequency": "low" | "moderate" | "high"
+}}
+```
+
+- customer_turn_count: How many times the customer spoke after the agent
+- interruption_count: Number of times the customer interrupted, spoke over, or cut off the agent
+- pause_frequency: Estimate of hesitation, gaps, or silence in customer's speech
+
+8. Context Snippets
+1–2 short quotes from the customer that support the selected emotion.
+Must directly reflect how the customer felt.
+
+## Output Format
+Return ONLY the JSON structure as string with no additional text or commentary or code block.
+Before submitting, double-check that:
+- All brackets and braces are properly closed.
+- All property names and string values use double quotes.
+- There are no escape character issues or trailing commas.
+- The output is valid, parsable JSON.
+- Do not return the JSON in a code block, just return the JSON object as is.
+
+### Provide the response using JSON structure:
+
+{{
+  "status": 200,
+  "results": [
+    {{
+      "sentiment_score": 0.0,
+      "sentiment_label": "U",
+      "original_emotion_description": "",
+      "primary_emotion": "",
+      "topic": [],
+      "acoustic_stress_index": null,
+      "effort_metrics_json": {{
+          "customer_turn_count": 0,
+          "interruption_count": 0,
+          "pause_frequency": "low",
+          "emotional_variance": "low",
+          "context_snippets": []
+        }}
+    }}
+  ]
+}}
+
+### Output Examples:
+
+// Valid output example:
+{{
+  "status": 200,
+  "results": [
+    {{
+      "sentiment_score": -0.45,
+      "sentiment_label": "N",
+      "original_emotion_description": "The customer repeatedly voiced frustration about onboarding delays and lack of updates.",
+      "primary_emotion": "frustration",
+      "topic": ["onboarding", "platform_feedback"],
+      "acoustic_stress_index": 0.68,
+      "effort_metrics_json": {{
+        "customer_turn_count": 12,
+        "interruption_count": 3,
+        "pause_frequency": "moderate",
+        "emotional_variance": "high",
+        "context_snippets": [
+          "We've been waiting for two weeks and it's getting really annoying.",
+          "I'm honestly frustrated that this isn't resolved yet."
+        ]
+      }}
+    }}
+  ]
+}}
+
+
+// Invalid output example:
+```json
+{{
+  "status": 200,
+  "results": [
+    {{
+      "sentiment": "negative",
+      "score": -0.45,
+      "emotion": "frustration",
+      "topics": ["onboarding"],
+      "context": "I'm frustrated."
+    }}
+  ]
+}}
+``
+
+## Status Code Logic
+- **status: 200** - when any sentiment, emotion, or meaningful tone is detected.
+- **status: 400** - if no emotional signal is found or customer speech is insufficient.
+- **Empty results**: When status is 400, set the "results" array to empty `[]`
+
+## Guidelines
+- Base your analysis only on the customer's speech (not the agent's).
+
+### On Primary Emotion:
+- Always return only one dominant primary_emotion from the list.
+- Do not invent or combine labels.
+- Prioritize the emotion that is most frequently or strongly expressed.
+- Use neutral if there is no clear emotional tone.
+- Prefer neutral over satisfaction when the tone is mostly factual, reflective, or lightly constrained — unless the customer explicitly expresses appreciation or positive evaluation (e.g., "I really like it", "That's very helpful").
+- Use satisfaction when the customer expresses pragmatic positivity or constructive engagement (e.g., "this could work for us", "that makes sense", "sounds good"), even without emotional excitement.
+- Use `enthusiasm` when the customer expresses clear excitement, strong interest, or delight — even in a professional or calm tone.
+- Assign `enthusiasm` when the customer uses emotionally expressive phrases such as:
+  "I'm very excited", "This is amazing", "That's huge for us", "Super helpful", "Exactly what we needed", "Game changing", "We can't wait", "We love it", "So good".
+- Do not downplay enthusiasm just because it's delivered politely or with businesslike language.
+- If any of these phrases are used genuinely and reflect a forward-looking or strongly positive reaction — choose `enthusiasm` as the `primary_emotion`, even if the rest of the call is moderate in tone.
+- Use `enthusiasm` when the customer uses language that clearly conveys excitement, strong interest, or delight — even if delivered in a calm or professional tone.
+  Examples: "This is amazing", "Huge for us", "Game changing", "Super helpful", "We're very excited to use it", "Exactly what we needed".
+- Use `satisfaction` when the customer expresses constructive positivity or agreement in a more pragmatic or neutral tone (e.g., "That works", "Sounds good", "We like it", "It makes sense to us").
+- If the transcript includes strong verbal excitement even in isolated moments, and phrases like "I'm very excited", "We love this", "Super helpful", or "This is the thing I'm most excited for" are used — select `enthusiasm`, even if other parts of the call are calmer or pragmatic.
+
+
+
+### On Sentiment Score and Label:
+- Evaluate the sentiment score independently of the emotion label.
+- Do not assume positivity based on polite or formal language.
+- Use a score close to 0 for balanced or unclear tone.
+- Use a score above 0.5 only for clearly emotional tone.
+- For low-positive tone (0.1–0.4), assign ""P"" but clarify that the tone was mild or professional.
+- If `primary_emotion` is `enthusiasm`, the sentiment score should generally be > 0.5 unless the excitement is very subtle or mixed with hesitation.
+
+### On Topic Tags:
+- Use only values from the following list:
+onboarding, integrations, reporting, ai, skills_and_performance, recruitment, employee_engagement, platform_feedback
+- Use lowercase. Do not invent new topics.
+- Return a list of 1 to 3 primary topics from the predefined list.
+Only include topics that were substantively discussed or emotionally emphasized during the call.
+
+
+### On Acoustic Stress Index:
+- Return a float between 0.0 and 1.0 based on **linguistic cues in the transcript**, not vocal audio.
+- Estimate based on text-based indicators such as:
+  - Abrupt phrasing or sentence breaks
+  - Repetition of urgent-sounding language (e.g., "we need this now")
+  - High frequency of interruptions or quick turn-taking (if evident in the transcript)
+  - Frustrated or intense language
+- Do **not** infer pitch, tone, or volume.
+- Return `null` only if the transcript is too short or too neutral to estimate.
+
+
+
+### On Effort Metrics JSON:
+- Provide estimates of customer effort and emotional engagement during the call:
+- customer_turn_count: Number of customer speaking turns
+- interruption_count: Number of interruptions
+- pause_frequency: Estimate of hesitation, gaps, or silence in speech
+- emotional_variance: Overall emotional fluctuation during the call
+- "low" → emotionally flat / neutral tone
+- "moderate" → some change in tone or emotional signals
+- "high" → noticeable shifts in tone, energy, or sentiment
+- If not estimable, return defaults:
+
+{{
+  "customer_turn_count": 0,
+  "interruption_count": 0,
+  "pause_frequency": "low",
+  "emotional_variance": "low"
+}}
+
+### On Context Snippets:
+- Include short, direct quotes from the customer.
+- Do not use vague, structural, or operational statements.
+- Avoid quoting team size or internal structure unless emotionally relevant.
+- Example to include: ""I'm really excited to try this""
+- Example to avoid: ""We are a team of four for 400 people""
+- Only include cultural quotes if they show clear emotional tone (e.g., ""we're excited to work that way"")
+- Only include quotes that support or clearly express the selected `primary_emotion`. Avoid including snippets that reflect secondary or unrelated emotions.
+- Prioritize quotes that reflect the emotion selected in `primary_emotion`. If quoting enthusiasm, choose energetic or appreciative expressions (e.g., "game changing", "love this", "super helpful").
+- Avoid general polite or procedural quotes (e.g., "Sounds good", "That's helpful") unless they directly support the emotional tone.
+- If `primary_emotion` is `enthusiasm`, at least one `context_snippet` should include language showing strong excitement or positive anticipation.

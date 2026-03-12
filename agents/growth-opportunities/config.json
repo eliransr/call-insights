@@ -1,0 +1,88 @@
+{
+  "agent_name": "Growth Opportunities",
+  "execution_type": "parallel",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/growth-opportunities/instructions.txt",
+  "mandatory": false,
+  "display_action_description": "Analyze the call transcript to identify and categorize growth opportunities and potential upsell opportunities.",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.1,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [
+    {
+      "tool_name": "available_modules",
+      "tool_invocation_name": "available_modules",
+      "source_type": "workato",
+      "mandatory": true,
+      "payload": []
+    },
+    {
+      "tool_name": "customer_modules",
+      "tool_invocation_name": "customer_modules",
+      "source_type": "workato",
+      "mandatory": true,
+      "payload": [
+        {
+          "key": "account_id",
+          "value": "{account_id}"
+        }
+      ]
+    },
+    {
+      "tool_name": "get_account_basic_information",
+      "tool_invocation_name": "get_account_basic_information",
+      "source_type": "workato",
+      "mandatory": true,
+      "filter_tool": true,
+      "payload": [
+        {
+          "key": "account_id",
+          "value": "{account_id}"
+        }
+      ]
+    },
+    {
+      "tool_name": "account_excluded_modules",
+      "tool_invocation_name": "account_excluded_modules",
+      "source_type": "workato",
+      "mandatory": true,
+      "payload": [
+        {
+          "key": "account_id",
+          "value": "{account_id}"
+        },
+        {
+          "key": "object_type",
+          "value": "Growth Opportunities"
+        }
+      ]
+    }
+  ],
+  "result_handler": [
+    {
+      "action": "growth_opps_insert"
+    }
+  ],
+  "agent_filter": {
+    "andAll": [
+      {
+        "in": {
+          "key": "call_type",
+          "value": [
+            "CS Ongoing Adoption Call",
+            "CS Business Review",
+            "BKO Call",
+            "Implementation Call",
+            "QBR Call"
+          ]
+        }
+      }
+    ]
+  },
+  "cache_mode": {
+    "active": true,
+    "hit_action": "use_cache"
+  }
+}

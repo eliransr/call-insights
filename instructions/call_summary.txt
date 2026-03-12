@@ -1,0 +1,21 @@
+<transcript>
+ {transcript}
+</transcript>
+CACHE_SEPARATOR
+
+# Transcript summary
+## Task
+
+Summarize the call transcript by focusing on the key points discussed, action items assigned (including the person responsible and deadlines), and any follow-up topics. 
+Present the summary in three clear sections:
+
+- Key Points Discussed
+- Action Items
+- Follow-Up Topics
+
+
+### Output Format
+
+- Reply in text format following the structure below.
+
+- Add a line break for better visibility.

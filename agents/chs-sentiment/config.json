@@ -1,0 +1,36 @@
+{
+  "agent_name": "CHS Sentiment",
+  "execution_type": "parallel",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/chs-sentiment/instructions.txt",
+  "mandatory": false,
+  "display_action_description": "Extract Sentiment Attributes",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.2,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [],
+  "result_handler": [
+    {
+      "action": "call_insights_snowflake_handler"
+    }
+  ],
+  "agent_filter": {
+    "andAll": [
+      {
+        "in": {
+          "key": "call_type",
+          "value": [
+            "CS Ongoing Adoption Call",
+            "CS Commercial/Upsell Call",
+            "CS Business Review",
+            "BKO Call",
+            "Implementation Call",
+            "CS Unrecognized"
+          ]
+        }
+      }
+    ]
+  }
+}

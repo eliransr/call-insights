@@ -1,0 +1,17 @@
+Call Type: 'Meeting'
+  * Customer Status is one of Priority, Prospect, or Sales Scheduled (not Sales Qualified).
+  * No Opportunity exists,
+  * The User's Primary role is one of Account Executive (AE) Associate Account Executive (AAE) or Senior AE
+  *
+Objectives:
+  1. Highlight Value: Emphasize unique benefits and ROI compared to competitors.
+  2. Tailor Use Cases: Make the presentation relevant to the prospect's industry and challenges.
+  3. Address Concerns: Answer questions and resolve any objections about the product.
+  4. Build Trust: Establish a connection and demonstrate expertise in the prospect's needs.
+  5. Identify Stakeholders: Understand the decision-making process and key stakeholders.
+  6. Gather Feedback: Collect feedback to refine the sales approach and product.
+  7. Move Forward: Set the stage for next steps, including a follow-up, trial, demo, or terms negotiation.
+
+The analysis should consider the call as a Meeting Call if:
+  1. There is no actual product demonstration in the call AE.
+  2. At least five objectives were discussed.

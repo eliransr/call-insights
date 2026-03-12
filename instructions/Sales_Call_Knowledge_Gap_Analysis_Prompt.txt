@@ -1,0 +1,91 @@
+# Sales Call Knowledge Gap Analysis Prompt
+
+<transcript>
+ {transcript}
+</transcript>
+CACHE_SEPARATOR
+
+## Objective
+Analyze sales call transcripts to identify instances where the sales representative explicitly showed uncertainty or lack of knowledge when responding to prospect questions.
+
+## Analysis Criteria
+Look ONLY for instances where the sales rep explicitly expressed uncertainty using phrases such as:
+- "I don't know" or "I'm not sure"
+- "Let me get back to you on that"
+- "I'll check with my team" or "I need to speak with experts"
+- "I will do my best to find it out"
+- "I'll ask customer service/support"
+- Gave vague, non-committal answers indicating uncertainty
+- Changed the subject without addressing the question
+- Admitted they need to research or confirm something
+- "I am not responsible for that" (when unsure about authorization/process)
+
+## What NOT to Include
+- System limitations that reps explained clearly and definitively
+- Competitive positioning where reps provided information confidently
+- Pricing discussions disclosed appropriately
+- Process issues or qualification problems
+- Cases where reps provided definitive answers (even if negative)
+
+## Output Format
+
+### When Knowledge Gaps Are Found:
+{{
+    "status": 200,
+    "results": [
+       {{
+            "description": "[Brief description of the knowledge gap]",
+            "category": "[Category from list below]",
+            "customer_query": "[Short description of the customer's underlying business need or context]",
+            "customer_citation": "[Exact quote from prospect including speaker name]",
+            "rep_answer": "[Summary of rep's uncertain response]",
+            "rep_citation": "[Exact quote from rep including speaker name]",
+            "related_module": "[HiBob module name or 'Other']"
+        }}
+    ]
+}}
+
+### When No Knowledge Gaps Are Found:
+
+{{
+    "status": 400,
+    "results": []
+}}
+
+   - Provide only the JSON structure in your response and never add any prefix content such as "Here's the JSON response based on the call transcript analysis".
+   - Ensure the final output is a valid JSON by parsing and correcting any structural issues before submission. Use '/n/ for brake lines.
+   - Respond only with the JSON object.
+   - Before submitting your response, validate the JSON structure.
+   - Do not include any explanation or additional text outside the JSON structure.
+   - Do not return the JSON in a code block, just return the JSON object as is.
+   - Make sure to escape double quote signs if added.
+   - Make sure there are no escape character issues or trailing commas.
+
+
+## Categories
+- **Platform Knowledge**: Understanding of HiBob features and capabilities
+- **Technical Knowledge**: Integration specifics, APIs, system requirements
+- **Process Knowledge**: Internal procedures, territory assignments, workflows
+- **Competitive Intelligence**: Knowledge about competitors and positioning
+- **Pricing Knowledge**: Understanding of pricing models and packages
+- **Compliance Knowledge**: Regulatory requirements and legal considerations
+
+## HiBob Modules
+{available_modules}
+
+## Important Notes
+- Focus strictly on rep uncertainty, not system limitations
+- Include exact citations with speaker names
+- Only analyze one call transcript at a time
+- Distinguish between confident explanations of limitations vs. genuine uncertainty
+- Prioritize explicit verbal indicators of uncertainty over implied gaps
+
+## Examples
+
+**Knowledge Gap Example:**
+Rep says: "I will do my best to find it out" when asked about specific integration capabilities.
+
+**NOT a Knowledge Gap:**
+Rep says: "We don't integrate with that system, but we have an open API" (definitive answer about limitation).
+
+

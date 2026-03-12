@@ -1,0 +1,671 @@
+{
+  "orchestrator_agent": {
+    "agent_name": "Orchestrator Agent",
+    "execution_type": "",
+    "instructions": "genai-context/agent-orchestrator/call-insights/instructions/orchestrator_prompt.txt",
+    "agent_result_path": "call-insights/{call_id}",
+    "mandatory": true,
+    "llm_setting": {
+      "model_name": "novamicro",
+      "temperature": 0.3,
+      "thinking_tokens": null,
+      "builtin_tools": null
+    },
+    "result_handler": [
+      {
+        "action": "call_insights_final_report"
+      }
+    ],
+    "tools": [],
+    "active": true
+  },
+  "agents": [
+    {
+      "agent_name": "Call Classification",
+      "execution_type": "single",
+      "instructions": "genai-data/call_insights/{call_id}/call_classify_prompt.txt",
+      "mandatory": true,
+      "display_action_description": "Classify the call based on its content and context.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.3,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [
+        {
+          "tool_name": "transcript",
+          "tool_invocation_name": "get_gong_transcript",
+          "source_type": "workato",
+          "mandatory": true,
+          "payload": [
+            {
+              "key": "call_id",
+              "value": "{call_id}"
+            }
+          ]
+        }
+      ],
+      "active": true,
+      "result_handler": [
+        {
+          "action": "call_classification"
+        },
+        {
+          "action": "test_call_classification_type"
+        }
+      ],
+      "agent_filter": {},
+      "cache_mode": {
+        "active": true,
+        "hit_action": "use_cache"
+      }
+    },
+    {
+      "agent_name": "Risk Analysis",
+      "execution_type": "single",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/risk_analysis.txt",
+      "mandatory": false,
+      "display_action_description": "Analyze the call transcript to identify and categorize risks raised by the customer regarding current modules or the Bob platform. Classify risks based on predefined indicators, assess their level, type, and timing, and provide actionable insights.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.2,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [
+        {
+          "tool_name": "available_modules",
+          "tool_invocation_name": "available_modules",
+          "source_type": "workato",
+          "mandatory": true,
+          "payload": []
+        },
+        {
+          "tool_name": "customer_modules",
+          "tool_invocation_name": "customer_modules",
+          "source_type": "workato",
+          "mandatory": true,
+          "payload": [
+            {
+              "key": "account_id",
+              "value": "{account_id}"
+            }
+          ]
+        },
+        {
+          "tool_name": "get_account_basic_information",
+          "tool_invocation_name": "get_account_basic_information",
+          "source_type": "workato",
+          "mandatory": true,
+          "payload": [
+            {
+              "key": "account_id",
+              "value": "{account_id}"
+            }
+          ]
+        },
+        {
+          "tool_name": "account_excluded_modules",
+          "tool_invocation_name": "account_excluded_modules",
+          "source_type": "workato",
+          "mandatory": true,
+          "payload": [
+            {
+              "key": "account_id",
+              "value": "{account_id}"
+            },
+            {
+              "key": "object_type",
+              "value": "Risk Analysis"
+            }
+          ]
+        }
+      ],
+      "result_handler": [
+        {
+          "action": "risk_analysis_insert"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "CS Ongoing Adoption Call",
+                "CS Commercial/Upsell Call",
+                "CS Business Review",
+                "BKO Call",
+                "Implementation Call",
+                "CS Unrecognized",
+                "QBR Call"
+              ]
+            }
+          }
+        ]
+      },
+      "cache_mode": {
+        "active": true,
+        "hit_action": "use_cache"
+      }
+    },
+    {
+      "agent_name": "Demo Call Attributes",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/demo_call_attributes.txt",
+      "mandatory": false,
+      "display_action_description": "Extract custom attributes.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.1,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [],
+      "result_handler": [
+        {
+          "action": "demo_call_attributes"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "Demo Call"
+              ]
+            }
+          }
+        ]
+      },
+      "cache_mode": {
+        "active": true,
+        "hit_action": "use_cache"
+      }
+    },
+    {
+      "agent_name": "Meeting Call Attributes",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/meeting_call_attributes.txt",
+      "mandatory": false,
+      "display_action_description": "Extract custom attributes.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.1,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [],
+      "result_handler": [
+        {
+          "action": "meeting_call_attributes"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "Meeting",
+                "Qualification Call",
+                "Sales Unrecognized"
+              ]
+            }
+          }
+        ]
+      },
+      "cache_mode": {
+        "active": true,
+        "hit_action": "use_cache"
+      }
+    },
+    {
+      "agent_name": "Payroll UK Decision",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/payroll_uk_decision.txt",
+      "mandatory": false,
+      "display_action_description": "Analyze the call transcript to identify and categorize discussions related to the **Payroll UK** module. Determine whether the topic was raised by the customer or the sales representative. Extract key conversation details, including a summary, participant list from HiBob, customer identity, and specific mentions of Payroll UK. Provide structured insights, including a discussion summary and the initiator of the Payroll UK topic.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.2,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [
+        {
+          "tool_name": "get_account_basic_information",
+          "tool_invocation_name": "get_account_basic_information",
+          "source_type": "workato",
+          "mandatory": true,
+          "filter_tool": true,
+          "payload": [
+            {
+              "key": "account_id",
+              "value": "{account_id}"
+            }
+          ]
+        }
+      ],
+      "result_handler": [
+        {
+          "action": "payroll_uk_decision"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "Demo Call",
+                "Meeting",
+                "Qualification Call",
+                "Sales Unrecognized"
+              ]
+            }
+          },
+          {
+            "equals": {
+              "key": "get_account_basic_information.region",
+              "value": "UK"
+            }
+          }
+        ]
+      },
+      "cache_mode": {
+        "active": true,
+        "hit_action": "use_cache"
+      }
+    },
+    {
+      "agent_name": "Product Integrations",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/product_integrations.txt",
+      "mandatory": false,
+      "active": false,
+      "display_action_description": "Extract Integration Needs and Product Integration.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.2,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [],
+      "result_handler": [
+        {
+          "action": "call_insights_snowflake_handler"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "Demo Call",
+                "Meeting",
+                "Qualification Call",
+                "Sales Unrecognized",
+                "CS Ongoing Adoption Call",
+                "CS Commercial/Upsell Call",
+                "CS Business Review",
+                "BKO Call",
+                "Implementation Call",
+                "CS Unrecognized"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "agent_name": "Growth Opportunities",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/growth_opps.txt",
+      "mandatory": false,
+      "display_action_description": "Analyze the call transcript to identify and categorize growth opportunities and potential upsell opportunities.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.1,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [
+        {
+          "tool_name": "available_modules",
+          "tool_invocation_name": "available_modules",
+          "source_type": "workato",
+          "mandatory": true,
+          "payload": []
+        },
+        {
+          "tool_name": "customer_modules",
+          "tool_invocation_name": "customer_modules",
+          "source_type": "workato",
+          "mandatory": true,
+          "payload": [
+            {
+              "key": "account_id",
+              "value": "{account_id}"
+            }
+          ]
+        },
+        {
+          "tool_name": "get_account_basic_information",
+          "tool_invocation_name": "get_account_basic_information",
+          "source_type": "workato",
+          "mandatory": true,
+          "filter_tool": true,
+          "payload": [
+            {
+              "key": "account_id",
+              "value": "{account_id}"
+            }
+          ]
+        },
+        {
+          "tool_name": "account_excluded_modules",
+          "tool_invocation_name": "account_excluded_modules",
+          "source_type": "workato",
+          "mandatory": true,
+          "payload": [
+            {
+              "key": "account_id",
+              "value": "{account_id}"
+            },
+            {
+              "key": "object_type",
+              "value": "Growth Opportunities"
+            }
+          ]
+        }
+      ],
+      "result_handler": [
+        {
+          "action": "growth_opps_insert"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "CS Ongoing Adoption Call",
+                "CS Business Review",
+                "BKO Call",
+                "Implementation Call",
+                "QBR Call"
+              ]
+            }
+          }
+        ]
+      },
+      "cache_mode": {
+        "active": true,
+        "hit_action": "use_cache"
+      }
+    },
+    {
+      "agent_name": "CHS Sentiment",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/chs_sentiment.txt",
+      "mandatory": false,
+      "display_action_description": "Extract Sentiment Attributes",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.2,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [],
+      "result_handler": [
+        {
+          "action": "call_insights_snowflake_handler"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "CS Ongoing Adoption Call",
+                "CS Commercial/Upsell Call",
+                "CS Business Review",
+                "BKO Call",
+                "Implementation Call",
+                "CS Unrecognized"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "agent_name": "Hidisco",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/hidisco_pants.txt",
+      "mandatory": false,
+      "display_action_description": "Extract PANTS insights for qualification call",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.2,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [],
+      "active": true,
+      "result_handler": [
+        {
+          "action": "call_insights_snowflake_handler"
+        },
+        {
+          "action": "hidisco-pants"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "Qualification Call"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "agent_name": "HR Objectives Company Goals",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/hr_objectives_company_goals.txt",
+      "mandatory": false,
+      "active": true,
+      "display_action_description": "Extract and analyze HR-related objectives and company goals from call transcripts.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.3,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [],
+      "result_handler": [
+        {
+          "action": "hr_objectives_company_goals_insert"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "BKO Call"
+              ]
+            }
+          }
+        ]
+      },
+      "cache_mode": {
+        "active": true,
+        "hit_action": "continue"
+      }
+    },
+    {
+      "agent_name": "Sales Call Knowledge Gap Analysis Prompt",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/Sales_Call_Knowledge_Gap_Analysis_Prompt.txt",
+      "mandatory": false,
+      "display_action_description": "Extract Sales Knowledge Gaps.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.2,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [
+        {
+          "tool_name": "available_modules",
+          "tool_invocation_name": "available_modules",
+          "source_type": "workato",
+          "mandatory": true,
+          "payload": []
+        }
+      ],
+      "result_handler": [
+        {
+          "action": "call_insights_snowflake_handler"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "Demo Call",
+                "Meeting",
+                "Qualification Call",
+                "Sales Unrecognized"
+              ]
+            }
+          }
+        ]
+      },
+      "cache_mode": {
+        "active": true,
+        "hit_action": "use_cache"
+      }
+    },
+    {
+      "agent_name": "User Feedback",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/user_feedback.txt",
+      "mandatory": false,
+      "active": false,
+      "display_action_description": "Analyze the call transcript to extract customer user feedback.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.1,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [],
+      "result_handler": [
+        {
+          "action": "call_insights_snowflake_handler"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "CS Ongoing Adoption Call",
+                "CS Commercial/Upsell Call",
+                "CS Business Review",
+                "BKO Call",
+                "Implementation Call",
+                "CS Unrecognized"
+              ]
+            }
+          }
+        ]
+      },
+      "cache_mode": {
+        "active": true,
+        "hit_action": "use_cache"
+      }
+    },
+    {
+      "agent_name": "Gong-Opportunity Matchmaker",
+      "execution_type": "parallel",
+      "instructions": "genai-context/agent-orchestrator/call-insights/instructions/gong_opp_matchmaker_prompt.txt",
+      "mandatory": false,
+      "display_action_description": "Analyze the call transcript to match the call to an opportunity of the account.",
+      "llm_setting": {
+        "model_name": "sonnet4",
+        "temperature": 0.1,
+        "thinking_tokens": null,
+        "builtin_tools": null
+      },
+      "tools": [
+        {
+          "tool_name": "available_modules",
+          "tool_invocation_name": "available_modules",
+          "source_type": "workato",
+          "mandatory": true,
+          "payload": []
+        },
+        {
+          "tool_name": "get-account-opportunities",
+          "tool_invocation_name": "get-account-opportunities",
+          "source_type": "workato",
+          "mandatory": true,
+          "filter_tool": true,
+          "payload": [
+            {
+              "key": "account_id",
+              "value": "{account_id}"
+            }
+          ]
+        }
+      ],
+      "result_handler": [
+        {
+          "action": "gong_opp_matchmaker_insert"
+        },
+        {
+          "action": "call_insights_snowflake_handler"
+        }
+      ],
+      "agent_filter": {
+        "andAll": [
+          {
+            "in": {
+              "key": "call_type",
+              "value": [
+                "CS Ongoing Adoption Call",
+                "CS Business Review",
+                "BKO Call",
+                "Implementation Call",
+                "CS Unrecognized",
+                "CS Commercial/Upsell Call"
+              ]
+            }
+          }
+        ]
+      },
+      "cache_mode": {
+        "active": true,
+        "hit_action": "use_cache"
+      }
+    }
+  ]
+}

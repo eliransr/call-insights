@@ -1,0 +1,25 @@
+{
+  "agent_name": "Customer Software Tools Mapping",
+  "execution_type": "parallel",
+  "instructions": "genai-context/agent-orchestrator/call-insights/agents/customer-software-tools-mapping/instructions.txt",
+  "mandatory": false,
+  "active": true,
+  "display_action_description": "Identify and categorize software, platforms, and systems mentioned by customers.",
+  "llm_setting": {
+    "model_name": "sonnet4",
+    "temperature": 0.2,
+    "thinking_tokens": null,
+    "builtin_tools": null
+  },
+  "tools": [],
+  "result_handler": [
+    {
+      "action": "call_insights_snowflake_handler"
+    }
+  ],
+  "agent_filter": {},
+  "cache_mode": {
+    "active": true,
+    "hit_action": "continue"
+  }
+}

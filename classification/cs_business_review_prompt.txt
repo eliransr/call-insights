@@ -1,0 +1,17 @@
+Call Type: 'CS Business Review'
+  * Account Status is Customer
+  * Primary User Role is one of the following CSM or Director
+  * User Profile is one of the following :Customer Success or Customer Success Manager
+  * Contract Start Date is not later than 3 months before date: Today Date(you can find this data in <Call_Information>)
+
+Objectives
+  1. Review past performance, including metrics, KPIs, and business outcomes achieved.
+  2. Highlight successes, challenges, and areas for improvement since the last review.
+  3. Discuss strategic goals, priorities, and initiatives for the upcoming period.
+  4. Set objectives and milestones for the next review period.
+  5. Explore future opportunities, including renewals, expansions, or deeper engagement.
+  6. Provide updates on the broader strategic relationship and long-term vision.
+  7. Discuss customer feedback and ensure alignment on mutual goals.
+  8. strategic Review of Past and Future Goals
+  9. Consider the customer’s stage in their journey
+     * Periodic review or renewal period

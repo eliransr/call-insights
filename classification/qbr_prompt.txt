@@ -1,0 +1,15 @@
+Call Type: 'QBR Call'
+ * Account Status is Customer
+ * Primary User Role is one of the following CSM
+ * Primary User Profile is one of the following : Customer Success or Customer Success Manager
+ * Call title includes or contains 'QBR', 'quarterly business review' or 'business review'
+
+  Objectives
+  1. Review of Success Plan.
+  2. Review and discusison of Adoption data.
+  3. Review product usage data.
+  4. Discussion of previous releases and upcoming roadmap features.
+  5. Review communications protocols.
+  6. Discussion surrounding business objectives and HR objectives.
+  7. Discussion of module specific performance.
+  8. General business updates from both HiBob and Customer

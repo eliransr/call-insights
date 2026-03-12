@@ -1,0 +1,20 @@
+Call Type: 'CS Ongoing Adoption Call'
+  * Account Status is Customer
+  * Primary User Role is one of the following CSM or Director
+  * Primary User Profile is one of the following : Customer Success or Customer Success Manager
+  * Contract Start Date is greater than 2 months
+
+
+  Objectives
+  1. Prioritize and define objectives for the implementation process.
+  2. Review timelines for completing implementation tasks and milestones.
+  3. Provide recommendations on best practices for maximizing the value of Bob.
+  4. Conduct feature-specific discovery and discuss use cases.
+  5. Address product configuration, integration needs, system requirements, or customizations.
+  6. Troubleshoot technical issues and align the customer on the technical setup.
+  7. Perform User Interface Testing (UIT) with the customer to validate functionality.
+  8. Adoption Strategies or Usage Review
+  9. Consider the customer’s stage in their journey
+     * Post-implementation with ongoing usage
+
+

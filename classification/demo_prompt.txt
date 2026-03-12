@@ -1,0 +1,25 @@
+Call Type: 'Demo Call'
+  * Customer Status  is ONLY one of Priority, Prospect, or Sales Scheduled (explicitly excluding Sales Qualified)
+  * No Opportunity exists,
+  * The User's Primary role is one of Account Executive (AE) Associate Account Executive (AAE) or Senior AE
+
+  Objectives:
+  1. Showcase the Product: Demonstrate core features addressing the prospect's needs.
+  2. Highlight Value Proposition: Emphasize unique benefits and ROI.
+  3. Address Specific Use Cases: Tailor demo to the prospect's industry and challenges.
+  4. Answer Questions and Concerns: Address questions and objections.
+  5. Build Trust: Establish a connection and demonstrate expertise.
+  6. Identify Decision-Makers: Understand decision-makers and stakeholders.
+  7. Gather Feedback: Collect feedback to refine the sales approach.
+  8. Move Towards Closing: Set the next steps to close the deal.
+
+
+  The analysis should consider the call as a Demo call if:
+   The Call must involve an extensive product demonstration with the customer, not just a discussion about an upcoming demo. This is a primary indicator of a Demo Call, even if some discovery-like elements exist. If there wasn't actual product demonstration skip this call type
+
+   AND at least one of the following conditions is fulfilled:
+         * All of the objectives are met
+         OR
+         * at least 6 out of the 8 objectives
+         OR
+         * at least 5 out of the 8 objectives but objective #8 must be part of the total 5
